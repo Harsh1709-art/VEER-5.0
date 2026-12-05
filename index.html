@@ -30,38 +30,7 @@ body:not(.authenticated) header .nav{display:none}body:not(.authenticated) .acco
  <div class="auth-note" id="backendNotice">Cloud account mode needs your own Supabase project configuration. Until then, you can explore the platform in local demo mode; demo progress stays on this browser only.</div>
  <div class="auth-tabs"><button class="soft selected" id="loginTab" onclick="setAuthMode('login')">SIGN IN</button><button class="soft" id="registerTab" onclick="setAuthMode('register')">CREATE ACCOUNT</button></div>
  <div id="loginForm"><div class="auth-grid"><div class="auth-field full"><label>EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="auth-field full"><label>PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"></div></div><div class="actions"><button class="primary" onclick="signIn()">SIGN IN →</button><button class="soft" onclick="resetPassword()">FORGOT PASSWORD?</button></div></div>
- <div id="registerForm" style="display:none"><div class="auth-grid"><div class="auth-field"><label>FULL NAME</label><input id="regName" autocomplete="name" placeholder="Full name"></div><div class="auth-field"><label>AGE</label><input id="regAge" type="number" min="10" max="100" placeholder="Age"></div><div class="auth-field full"><label>EMAIL ADDRESS</label><input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="auth-field"><label>COUNTRY</label><input id="regCountry" value="India"></div><div class="auth-field"><label>CLASS / QUALIFICATION</label><select id="regClass"><option value="">Choose one</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Graduate</option><option>Other</option></select></div><div class="auth-field full"><label>INSTITUTION (OPTIONAL)</label><input id="regInstitution" placeholder="School / College / Academy"></div><div class="auth-field full"><label>PREPARATION GOALS · SELECT ALL THAT APPLY</label><div class="goal-picks"><label><input type="checkbox" name="goal" value="NDA"> NDA</label><label><input type="checkbox" name="goal" value="CDS"> CDS</label><label><input type="checkbox" name="goal" value="AFCAT"> AFCAT</label><label><input type="checkbox" name="goal" value="Sainik School Entrance"> Sainik School Entrance</label><label><input type="checkbox" name="goal" value="General Defence Preparation"> General Defence</label><label><input type="checkbox" name="goal" value="Other"> Other</label></div></div>
-     
- <div class="auth-field">
-  <label>PASSWORD · MINIMUM 8 CHARACTERS</label>
-  <div style="position:relative">
-    <input id="regPassword" type="password"
-      autocomplete="new-password"
-      placeholder="Create password"
-      style="width:100%;padding-right:35px">
-    <span onclick="let p=document.getElementById('regPassword');p.type=p.type==='password'?'text':'password'"
-      style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer">
-      👁
-    </span>
-  </div>
-</div>
-
-<div class="auth-field">
-  <label>CONFIRM PASSWORD</label>
-  <div style="position:relative">
-    <input id="regConfirm" type="password"
-      autocomplete="new-password"
-      placeholder="Confirm password"
-      style="width:100%;padding-right:35px">
-    <span onclick="let p=document.getElementById('regConfirm');p.type=p.type==='password'?'text':'password'"
-      style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer">
-      👁
-    </span>
-  </div>
-</div>
-
-
- </div><div class="actions"><button class="primary" onclick="signUp()">CREATE MY ACCOUNT →</button></div></div>
+ <div id="registerForm" style="display:none"><div class="auth-grid"><div class="auth-field"><label>FULL NAME</label><input id="regName" autocomplete="name" placeholder="Full name"></div><div class="auth-field"><label>AGE</label><input id="regAge" type="number" min="10" max="100" placeholder="Age"></div><div class="auth-field full"><label>EMAIL ADDRESS</label><input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="auth-field"><label>COUNTRY</label><input id="regCountry" value="India"></div><div class="auth-field"><label>CLASS / QUALIFICATION</label><select id="regClass"><option value="">Choose one</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Graduate</option><option>Other</option></select></div><div class="auth-field full"><label>INSTITUTION (OPTIONAL)</label><input id="regInstitution" placeholder="School / College / Academy"></div><div class="auth-field full"><label>PREPARATION GOALS · SELECT ALL THAT APPLY</label><div class="goal-picks"><label><input type="checkbox" name="goal" value="NDA"> NDA</label><label><input type="checkbox" name="goal" value="CDS"> CDS</label><label><input type="checkbox" name="goal" value="AFCAT"> AFCAT</label><label><input type="checkbox" name="goal" value="Sainik School Entrance"> Sainik School Entrance</label><label><input type="checkbox" name="goal" value="General Defence Preparation"> General Defence</label><label><input type="checkbox" name="goal" value="Other"> Other</label></div></div><div class="auth-field"><label>PASSWORD · MINIMUM 8 CHARACTERS</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="Create password"></div><div class="auth-field"><label>CONFIRM PASSWORD</label><input id="regConfirm" type="password" autocomplete="new-password" placeholder="Confirm password"></div></div><div class="actions"><button class="primary" onclick="signUp()">CREATE MY ACCOUNT →</button></div></div>
  <div class="auth-status" id="authStatus" aria-live="polite"></div><div class="actions" style="border-top:1px solid #24415b;padding-top:14px"><button class="soft" onclick="enterDemo()">EXPLORE DEMO WITHOUT ACCOUNT</button><span class="muted" style="font-size:10px;align-self:center">Demo uses local browser storage only.</span></div>
  <div class="auth-note" style="margin-top:15px">Privacy: real accounts use authenticated cloud storage and per-user database policies. Do not enter real student records until the backend is configured and its access policies have been reviewed.</div>
  </div></section>
@@ -137,7 +106,7 @@ body:not(.authenticated) header .nav{display:none}body:not(.authenticated) .acco
  <div class="sectionhead"><h2>8.5 · Launch gates</h2><small class="muted">Items to verify before public release</small></div>
  <div class="panel" id="s8Gates"><div class="status-line"><strong>1. Identity and data privacy:</strong> per-user access policies tested with separate test accounts.</div><div class="status-line"><strong>2. Learning quality:</strong> question accuracy, explanations and syllabus coverage reviewed.</div><div class="status-line"><strong>3. Accessibility:</strong> keyboard navigation, readable contrast and responsive layouts checked.</div><div class="status-line"><strong>4. AI safety:</strong> provider, costs, privacy terms, age safeguards and factual verification reviewed.</div><div class="status-line"><strong>5. Applications:</strong> separate installers/builds, device testing and store approvals completed.</div><div class="status-line"><strong>6. Operations:</strong> backups, monitoring, incident response and support contact prepared.</div><p class="notice">This section is a launch plan, not proof that these production requirements have already passed.</p></div>
 </section>
-</main><footer>SAINIK SCHOOL AMBIKAPUR NDA &amp; SSB MODULE · DEVELOPED BY CADET 1355 HARSH MOHAN · NOT AN OFFICIAL UPSC / NDA PLATFORM</footer>
+</main><footer>SAINIK SCHOOL AMBIKAPUR NDA &amp; SSB MODULE · POWERED BY VEER 5.0 · DEVELOPED BY CADET 1355 HARSH MOHAN · NOT AN OFFICIAL UPSC / NDA PLATFORM</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
@@ -266,7 +235,7 @@ const $=id=>document.getElementById(id);let current=[],index=0,answers=[],second
 function go(id){clearInterval(clock);document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='analytics')renderAnalytics();if(id==='dashboard')updateStats();if(id==='plan')renderPlan();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 // Stage 5 starts at the account portal; demo access is explicitly local-only.
-try{if(!localStorage.getItem('veer4History')&&localStorage.getItem('veer3History'))localStorage.setItem('veer4History',localStorage.getItem('veer3History'));if(!localStorage.getItem('veer4Plan')&&localStorage.getItem('veer3Plan'))localStorage.setItem('veer4Plan',localStorage.getItem('veer3Plan'))}catch(e){}
+veer4PlanlocalStorage.setItem('veer4History'try{if(!localStorage.getItem('veer4History')&&localStorage.getItem('veer3History'))localStorage.getItem('veer3History'));if(!localStorage.getItem('')&&localStorage.getItem('veer3Plan'))localStorage.setItem('veer4Plan',localStorage.getItem('veer3Plan'))}catch(e){}
 function getHistory(){try{return JSON.parse(localStorage.getItem('veer4History')||'[]')}catch(e){return []}}function saveHistory(h){localStorage.setItem('veer4History',JSON.stringify(h));if(typeof syncCloudProgress==='function')syncCloudProgress()}
 function updateStats(){let h=getHistory(),total=h.reduce((n,x)=>n+x.attempted,0),best=h.length?Math.max(...h.map(x=>x.accuracy)):0; $('statTests').textContent=h.length;$('statAccuracy').textContent=best+'%';$('statAnswered').textContent=total;$('statStreak').textContent=h.length?Math.min(new Set(h.map(x=>x.day)).size,7)+' days':'0 days';}
 function categoryAction(c){return ['Indian Army','Indian Air Force','Indian Navy'].includes(c.name)?`openService('${c.name==='Indian Army'?'army':c.name==='Indian Air Force'?'air':'navy'}')`:`startQuiz('${c.name}')`}function renderCategories(){$('categoryGrid').innerHTML=categories.map(c=>`<div class="card module" onclick="${categoryAction(c)}"><div class="ico">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><span class="pill">${(bank[c.name]||[]).length} QUESTIONS</span></div>`).join('')}
@@ -336,7 +305,7 @@ const tasks=['Mathematics: revise one concept and solve 10 questions','GAT: stud
 /* VEER 5.0 account and cloud-sync layer.
    Configure the two public Supabase project values below to enable real accounts.
    Never place a service-role key in this file. */
-const VEER_SUPABASE_URL="https://gscpbutqcxoakfrurlbl.supabase.co";
+const VEER_SUPABASE_URL='';
 const VEER_SUPABASE_ANON_KEY='sb_publishable_jNFkB42E-qvlHPydw0gYaA_-ylUYexe';
 let veerSupabase=null,veerUser=null,authMode='login',chartInstances={};
 const cloudReady=()=>!!(VEER_SUPABASE_URL&&VEER_SUPABASE_ANON_KEY&&window.supabase);
@@ -351,7 +320,7 @@ async function signIn(){if(!cloudReady()){authMessage('Cloud login is not config
 async function resetPassword(){if(!cloudReady()){authMessage('Password recovery becomes available after cloud authentication is configured.',true);return}let email=document.getElementById('loginEmail').value.trim();if(!email){authMessage('Enter your email address first.',true);return}let {error}=await veerSupabase.auth.resetPasswordForEmail(email);authMessage(error?error.message:'If this email is registered, a password-reset link will be sent.',!!error)}
 async function signOut(){if(veerSupabase&&veerUser)await veerSupabase.auth.signOut();veerUser=null;document.body.classList.remove('authenticated','demo-mode');document.getElementById('accountLabel').textContent='NOT SIGNED IN';go('account')}
 async function syncCloudProgress(){if(!veerSupabase||!veerUser)return;let payload={history:getHistory(),plan:(()=>{try{return JSON.parse(localStorage.getItem('veer4Plan')||'[]')}catch(e){return []}})(),updated_at:new Date().toISOString()};let {error}=await veerSupabase.from('user_progress').upsert({user_id:veerUser.id,progress:payload,updated_at:payload.updated_at},{onConflict:'user_id'});if(error)console.warn('VEER cloud sync:',error.message)}
-async function pullCloudProgress(){if(!veerSupabase||!veerUser)return;let {data,error}=await veerSupabase.from('user_progress').select('progress').eq('user_id',veerUser.id).maybeSingle();if(error){console.warn('VEER cloud load:',error.message);return}if(data?.progress){if(Array.isArray(data.progress.history))localStorage.setItem('veer4History',JSON.stringify(data.progress.history));if(Array.isArray(data.progress.plan))localStorage.setItem('veer4Plan',JSON.stringify(data.progress.plan));updateStats();if(document.getElementById('analytics').classList.contains('active'))renderAnalytics()}}
+async function pullCloudProgress(){if(!veerSupabase||!veerUser)return;let {data,error}=await veerSupabase.from('user_progress').select('progress').eq('user_id',veerUser.id).maybeSingle();if(error){console.warn('VEER cloud load:',error.message);return}if(data?.progress){if(Array.isArray(data.progress.plan))localStorage.setItem('veer4Plan',JSON.stringify(data.progress.plan));updateStats();if(document.getElementById('analytics').classList.contains('active'))renderAnalytics()}}
 function chartBaseOptions(){return{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#a9c2d9',boxWidth:9,font:{size:10}}}},scales:{x:{ticks:{color:'#88a7c2',font:{size:9}},grid:{color:'#17324b'}},y:{beginAtZero:true,max:100,ticks:{color:'#88a7c2',font:{size:9}},grid:{color:'#17324b'}}}}}
 function makeChart(id,type,data,options){let el=document.getElementById(id);if(!el||!window.Chart)return;if(chartInstances[id])chartInstances[id].destroy();chartInstances[id]=new Chart(el,{type,data,options})}
 
